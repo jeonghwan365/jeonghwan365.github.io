@@ -285,6 +285,19 @@
       else if (x + half > chartW - edge) chip.style.left = (chartW - edge - half) + "px";
     });
 
+    /* '오늘'과 '졸업 예정'이 가까우면 글자가 가리지 않게 '졸업 예정'을 옆으로 비킵니다 */
+    var todayChip = markerCell.querySelector(".tl-chip.is-today");
+    var planChip = markerCell.querySelector(".tl-chip.is-planned");
+    if (todayChip && planChip) {
+      var t0 = parseFloat(todayChip.style.left), p0 = parseFloat(planChip.style.left);
+      var need = (todayChip.offsetWidth + planChip.offsetWidth) / 2 + 4;
+      if (Math.abs(p0 - t0) < need) {
+        var right = t0 + need;
+        var fits = right + planChip.offsetWidth / 2 <= chartW - 4;
+        planChip.style.left = (p0 >= t0 && fits ? right : t0 - need) + "px";
+      }
+    }
+
     /* 트랙별 항목 배치: 겹치면 아래 줄로 내립니다 */
     var laneH = parseFloat(getComputedStyle(tl).getPropertyValue("--lane-h")) || 30;
     var GAP = 10;
@@ -365,6 +378,38 @@
         });
       }
     }
+  }
+
+  /* ---------- 학점 ---------- */
+
+  function renderGrades() {
+    var G = D.grades;
+    if (!G || !G.items || !G.items.length) return;
+    document.getElementById("grades-status").textContent = G.status || "";
+    var list = document.getElementById("grades-list");
+    G.items.forEach(function (g) {
+      list.appendChild(el("div", null, [
+        el("dt", { text: g.label }),
+        el("dd", { class: "grade-value" }, [g.value, el("span", { text: " / " + g.max })]),
+        el("dd", { class: "grade-note", text: g.note })
+      ]));
+    });
+    document.getElementById("grades").hidden = false;
+  }
+
+  /* ---------- 자격과 어학 ---------- */
+
+  function renderCredentials() {
+    var rows = D.credentials || [];
+    if (!rows.length) return;
+    var list = document.getElementById("cred");
+    rows.forEach(function (r) {
+      list.appendChild(el("li", null, [
+        el("span", { class: "cred-date", text: fmtYM(r.date) }),
+        el("span", { class: "cred-name", text: r.name })
+      ]));
+    });
+    document.getElementById("credentials").hidden = false;
   }
 
   /* ---------- 기록 ---------- */
@@ -526,6 +571,8 @@
   renderProfile();
   renderLegend();
   buildTimeline();
+  renderGrades();
+  renderCredentials();
   renderLedger();
   renderFooter();
 

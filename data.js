@@ -9,14 +9,14 @@
  * todo: 아직 채우지 않은 내용. 화면에 '작성 필요'로 표시되며, 공개 전에 모두 지워야 합니다.
  */
 window.PORTFOLIO = {
-  updated: "2026-10",
+  updated: "2026-12",
 
   profile: {
     name: "황정환",
-    role: "Product Manager 지원자",
+    role: "SCM·물류 지원자",
     intro: "커리어패스",
     facts: [
-      { label: "학력", value: "건국대학교 행정학과, 정치외교학과 복수전공 (2027년 2월 졸업 예정)" },
+      { label: "학력", value: "건국대학교 행정학과, 정치외교학과 복수전공 (2027년 8월 졸업 예정)" },
       { label: "병역", value: "육군 병장 만기전역 (2024년 1월)" }
     ],
     links: [
@@ -32,15 +32,38 @@ window.PORTFOLIO = {
 
   timeline: {
     start: "2023-10",
-    end: "2027-03",
-    graduation: { date: "2027-02", label: "졸업 예정" }
+    end: "2027-09",
+    graduation: { date: "2027-08", label: "졸업 예정" }
   },
+
+  /*
+   * 학점 (타임라인 아래에 나옵니다)
+   * 2026년 2학기 성적이 성적증명서에 등재되면 items를 증명서 값 하나로 바꾸세요.
+   */
+  grades: {
+    status: "4학년 2학기까지 이수했으며, 졸업유예 후 2027년 8월 졸업 예정입니다.",
+    items: [
+      { label: "2026년 1학기까지", value: "3.99", max: "4.5", note: "성적증명서 기준, 130학점" },
+      { label: "2026년 2학기", value: "4.33", max: "4.5", note: "6과목 18학점, 모두 A 이상" },
+      { label: "2학기 반영 시", value: "4.04", max: "4.5", note: "성적 등재 전 직접 계산한 값, 148학점" }
+    ]
+  },
+
+  /* 보유한 자격과 어학, 최근 순 (타임라인 아래에 나옵니다). date는 취득한 달 */
+  credentials: [
+    { name: "데이터분석 준전문가 (ADsP)", date: "2025-11" },
+    { name: "OPIc 영어 IH", date: "2025-02" },
+    { name: "디지털 무역인력 (KOTRA deXters)", date: "2024-12" },
+    { name: "JLPT 일본어 N3", date: "2023-12" },
+    { name: "한국사능력검정시험 2급", date: "2020-02" },
+    { name: "자동차운전면허 2종", date: "2019-12" }
+  ],
 
   tracks: [
     { id: "study", label: "학업·어학" },
     { id: "work", label: "실무 경험" },
     { id: "project", label: "프로젝트·수상" },
-    { id: "campus", label: "교내 활동" }
+    { id: "campus", label: "활동·봉사" }
   ],
 
   items: [
@@ -68,11 +91,28 @@ window.PORTFOLIO = {
       summary: ["유해발굴병으로 복무하고 병장으로 만기전역했습니다."]
     },
     {
+      id: "it-office-workstudy",
+      kind: "period",
+      track: "work",
+      start: "2024-03",
+      end: "2025-08",
+      short: "정보운영팀 근로",
+      title: "건국대학교 정보운영팀 근로장학생",
+      meta: [
+        { label: "기간", value: "1년 6개월" }
+      ],
+      summary: ["건국대학교 정보운영팀에서 근로장학생으로 일하며 교직원 업무를 도왔습니다."],
+      role: [
+        "학교 시스템을 테스트하고 발견한 오류를 정리했습니다.",
+        "사용자 매뉴얼을 보완했습니다."
+      ]
+    },
+    {
       id: "buddy-2024-summer",
       kind: "period",
       track: "campus",
       start: "2024-07",
-      end: "2024-08",
+      end: "2024-07",
       short: "버디 프로그램",
       title: "교내 버디 프로그램, 우수 버디 선정",
       meta: [
@@ -83,6 +123,27 @@ window.PORTFOLIO = {
         "입국 직후의 단기 교환학생을 맡아 기숙사 입주 준비부터 캠퍼스 생활 적응, 한국 생활 체험 활동까지 현장에서 지원했습니다.",
         "참가 인원이 크게 늘어난 첫 해라 정해진 매뉴얼이 부족했고, 현장에서 바로 판단해 움직여야 하는 일이 많았습니다."
       ]
+    },
+    {
+      id: "kotra-dexters",
+      kind: "period",
+      track: "campus",
+      start: "2024-10",
+      end: "2024-12",
+      short: "KOTRA deXters",
+      title: "KOTRA 디지털 무역인력(deXters) 양성사업 4기 수료",
+      meta: [
+        { label: "과정", value: "8주 (2024.10.07 – 12.03)" },
+        { label: "형태", value: "6인 팀" }
+      ],
+      summary: [
+        "KOTRA의 디지털 무역인력 양성 과정을 수료했습니다. 국내 단백질 식품 기업과 짝을 이뤄 일본 수출 마케팅을 진행하는 팀 프로젝트였습니다.",
+        "팀은 일본 시장을 분석해 해외 마케팅 계획을 세우고, 수출용 상품정보를 작성해 KOTRA의 온라인 수출 플랫폼 buyKOREA에 상품 3건을 등록했습니다."
+      ],
+      document: {
+        label: "자격증",
+        file: "files/kotra-dexters-certificate.pdf"
+      }
     },
     {
       id: "kiip-fiscal",
@@ -120,11 +181,11 @@ window.PORTFOLIO = {
       }
     },
     {
-      id: "buddy-2024-winter",
+      id: "buddy-2025-winter",
       kind: "period",
       track: "campus",
-      start: "2024-12",
-      end: "2025-01",
+      start: "2025-02",
+      end: "2025-02",
       short: "버디 프로그램",
       title: "교내 버디 프로그램, 우수 버디 선정",
       meta: [
@@ -134,6 +195,18 @@ window.PORTFOLIO = {
       role: [
         "입국 직후의 단기 교환학생을 맡아 기숙사 입주 준비부터 캠퍼스 생활 적응, 한국 생활 체험 활동까지 현장에서 지원했습니다."
       ]
+    },
+    {
+      id: "opic-ih",
+      kind: "point",
+      track: "study",
+      start: "2025-02",
+      short: "OPIc IH",
+      title: "OPIc 영어 IH 취득",
+      meta: [
+        { label: "구분", value: "어학" }
+      ],
+      summary: ["영어 말하기 시험 OPIc에서 IH(Intermediate High) 등급을 받았습니다."]
     },
     {
       id: "intl-office-intern",
@@ -154,7 +227,7 @@ window.PORTFOLIO = {
         "인바운드 외국인 학생의 문의를 영문 이메일로 응대했습니다.",
         "같은 질문이 반복된다는 점에 착안해 FAQ 체계를 만들었습니다. 실제 문의에서 개인정보를 모두 지우고 익명화한 내용만 사용했습니다.",
         "프로그램 홍보 포스터를 디자인했습니다.",
-        "드론 교육을 이수한 경험을 살려 개회식·폐회식 야외 촬영을 자원해 맡았고, 촬영본은 konkuk_shortstay에 게시했습니다."
+        "개회식·폐회식 야외 촬영을 자원해 맡았고, 촬영본은 konkuk_shortstay에 게시했습니다."
       ]
     },
     {
@@ -186,9 +259,10 @@ window.PORTFOLIO = {
       start: "2025-07",
       end: "2025-08",
       short: "서울시청",
-      title: "서울시청 중대재해본부 대학생 아르바이트",
+      title: "서울시청 중대재해예방과 청년 시정체험 아르바이트",
+      featured: true,
       summary: [
-        "서울시청 중대재해본부에서 대학생 아르바이트로 일했습니다.",
+        "서울시청 재난안전실 중대재해예방과에서 청년 시정체험 아르바이트로 일했습니다.",
         "중대시민재해 대응 체계를 만들기 위해 관리 대상 시설을 유형별로 분류하는 담당 변호사의 작업을 도왔습니다."
       ],
       role: [
@@ -197,13 +271,25 @@ window.PORTFOLIO = {
       ]
     },
     {
+      id: "math-mentoring",
+      kind: "period",
+      track: "campus",
+      start: "2025-08",
+      end: "2026-12",
+      short: "수학 멘토링 봉사",
+      title: "딩가동 4번지 수학 멘토링 봉사",
+      meta: [
+        { label: "봉사시간", value: "대학 입학 이후 전체 100시간 이상" }
+      ],
+      summary: ["1년 4개월 동안 초등학교 5학년과 중학교 2학년 학생에게 수학을 가르쳤습니다."]
+    },
+    {
       id: "a-eye",
       kind: "point",
       track: "project",
       start: "2025-09",
       short: "A-Eye 기획서",
       title: "A-Eye 스마트글래스 기획서",
-      featured: true,
       meta: [
         { label: "대회", value: "꿈(KU:Maker) 아이디어 공모전" },
         { label: "결과", value: "본선 진출, 최종 미선정" },
@@ -226,17 +312,34 @@ window.PORTFOLIO = {
       }
     },
     {
+      id: "adsp",
+      kind: "point",
+      track: "study",
+      start: "2025-11",
+      short: "ADsP",
+      title: "데이터분석 준전문가(ADsP) 취득",
+      meta: [
+        { label: "구분", value: "자격증" }
+      ],
+      summary: ["데이터분석 준전문가(ADsP) 자격을 취득했습니다."]
+    },
+    {
       id: "mnd-intern",
       kind: "period",
       track: "work",
       start: "2025-11",
       end: "2026-02",
       short: "국방부 인턴",
-      title: "국방부 전산정보원 청년인턴",
+      title: "국방부 국방전산정보원 청년인턴",
       meta: [
+        { label: "부서", value: "경영지원팀" },
         { label: "결과", value: "수료" }
       ],
-      summary: ["국방부 전산정보원에서 청년인턴으로 일하고 수료했습니다."]
+      summary: ["국방부 국방전산정보원 경영지원팀에서 청년인턴으로 일하고 수료했습니다."],
+      role: [
+        "사업계획서의 전략목표와 성과지표를 정하는 일을 보조했습니다.",
+        "회의 자료를 정리했습니다."
+      ]
     },
     {
       id: "extraction-paradox",
@@ -264,7 +367,7 @@ window.PORTFOLIO = {
       kind: "period",
       track: "study",
       start: "2026-03",
-      end: "2027-02",
+      end: "2026-12",
       short: "정치외교학 복수전공",
       title: "정치외교학과 복수전공 시작",
       summary: ["행정학 전공에 더해 정치외교학을 복수전공으로 시작했습니다."]
@@ -275,13 +378,13 @@ window.PORTFOLIO = {
       track: "study",
       start: "2026-07",
       end: "2026-07",
-      short: "상하이 단기교환",
-      title: "상하이교통대학교 단기 교환학생",
+      short: "상하이 여름학교",
+      title: "상하이교통대학교 국제 여름학교 수료",
       meta: [
         { label: "학교", value: "상하이교통대학교 (중국 상하이)" },
-        { label: "기간", value: "2026.07.13 – 07.27" }
+        { label: "기간", value: "2026.07.13 – 07.26" }
       ],
-      summary: ["방학 중 중국 상하이에서 단기 교환학생 프로그램에 참여했습니다."]
+      summary: ["방학 중 중국 상하이에서 2주 동안 생성형 AI와 문화창의산업 과정을 수료했습니다."]
     }
   ]
 };

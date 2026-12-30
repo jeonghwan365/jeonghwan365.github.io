@@ -216,7 +216,7 @@ a:hover { text-decoration-thickness: 2px; }
   position: relative;
   display: grid;
   grid-template-columns: var(--label-w) minmax(0, 1fr);
-  min-width: calc(var(--label-w) + var(--months) * 22px);
+  min-width: calc(var(--label-w) + var(--months) * 19px);
   padding-bottom: 12px;
 }
 
@@ -398,6 +398,41 @@ button.tl-chip:hover { background: var(--bg); }
   .tl .tl-bar, .tl .tl-diamond, .tl .tl-text, .tl .tl-label-text { transition: none; }
 }
 
+/* ---------- 학점 ---------- */
+.grades {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 56px;
+  margin: 24px 0 0;
+}
+.grades > div { border-top: 1px solid var(--grid-strong); padding-top: 12px; }
+.grades dt { font-size: 14px; color: var(--muted); }
+.grades dd { margin: 0; }
+.grade-value { font-size: 30px; font-weight: 700; line-height: 1.4; letter-spacing: -0.02em; }
+.grade-value span { font-size: 16px; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.grade-note { font-size: 14px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+
+/* ---------- 자격과 어학 ---------- */
+.cred {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 56px;
+  margin: 24px 0 0;
+  padding: 0;
+}
+.cred li {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--grid);
+  line-height: 1.5;
+}
+.cred-date { font-size: 14px; color: var(--muted); }
+.cred-name { font-weight: 500; word-break: keep-all; }
+
 /* ---------- 기록 ---------- */
 .ledger {
   list-style: none;
@@ -541,6 +576,9 @@ button.tl-chip:hover { background: var(--bg); }
   .facts { grid-template-columns: 1fr; gap: 0; }
   .facts dd { margin-bottom: 8px; }
   .tl-label { padding-left: 10px; padding-right: 6px; gap: 6px; font-size: 12px; }
+
+  .grades, .cred { grid-template-columns: minmax(0, 1fr); }
+  .grades { gap: 16px; }
 
   .rec-head {
     grid-template-columns: minmax(0, 1fr) 20px;
